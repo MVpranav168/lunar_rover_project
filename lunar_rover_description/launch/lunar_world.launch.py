@@ -8,8 +8,10 @@ from launch_ros.substitutions import FindPackageShare
 
 
 def generate_launch_description():
-    xacro_file = PathJoinSubstitution([FindPackageShare('osr_gazebo'), 'urdf', 'osr.urdf.xacro'])
-    world_file = PathJoinSubstitution([FindPackageShare('lunar_rover_description'), 'worlds', 'lunar_surface.sdf'])
+    pkg_desc = FindPackageShare('lunar_rover_description')
+    xacro_file = PathJoinSubstitution([pkg_desc, 'urdf', 'lunar_rover.urdf.xacro'])
+    world_file = PathJoinSubstitution([pkg_desc, 'worlds', 'lunar_surface.sdf'])
+    bridge_config = PathJoinSubstitution([pkg_desc, 'config', 'gz_bridge.yaml'])
 
     robot_description = ParameterValue(
         Command(['xacro ', xacro_file, ' collision:=', LaunchConfiguration('collision')]),
@@ -37,11 +39,11 @@ def generate_launch_description():
         arguments=['-topic', 'robot_description', '-name', 'rover', '-z', '0.05'],
     )
 
-    clock_bridge = Node(
+    bridge = Node(
         package='ros_gz_bridge',
         executable='parameter_bridge',
         output='screen',
-        arguments=['/clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock'],
+        parameters=[{'config_file': bridge_config}],
     )
 
     controllers = Node(
@@ -85,7 +87,7 @@ def generate_launch_description():
         gazebo,
         robot_state_publisher,
         spawn,
-        clock_bridge,
+        bridge,
         controllers,
         rover,
         adapter,
