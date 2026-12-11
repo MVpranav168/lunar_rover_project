@@ -1,0 +1,108 @@
+<?xml version="1.0" ?>
+<sdf version="1.8">
+  <world name="lunar_surface">
+    <gravity>0 0 -1.62</gravity>
+
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    <plugin filename="gz-sim-imu-system" name="gz::sim::systems::Imu"/>
+
+    <scene>
+      <ambient>0.05 0.05 0.05 1</ambient>
+      <background>0.0 0.0 0.0 1</background>
+      <shadows>true</shadows>
+    </scene>
+
+    <light type="directional" name="sun">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 25 0 0 0</pose>
+      <diffuse>0.95 0.95 0.90 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <direction>-0.7 0.2 -0.35</direction>
+    </light>
+
+    <!-- Regolith Ground Plane -->
+    <model name="lunar_ground">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry><plane><normal>0 0 1</normal><size>100 100</size></plane></geometry>
+          <surface><friction><ode><mu>0.85</mu><mu2>0.85</mu2></ode></friction></surface>
+        </collision>
+        <visual name="visual">
+          <geometry><plane><normal>0 0 1</normal><size>100 100</size></plane></geometry>
+          <material>
+            <ambient>0.32 0.32 0.34 1</ambient>
+            <diffuse>0.42 0.42 0.44 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Lander Home Base at (-2.5, 0.0) -->
+    <model name="lunar_lander">
+      <static>true</static>
+      <pose>-2.5 0.0 0.75 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>1.4 1.4 1.5</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>1.4 1.4 1.5</size></box></geometry>
+          <material><diffuse>0.75 0.62 0.20 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Sampling Zone Marker at (5.0, 2.0) -->
+    <model name="sampling_zone">
+      <static>true</static>
+      <pose>5.0 2.0 0.005 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><cylinder><radius>0.8</radius><length>0.01</length></cylinder></geometry>
+          <material><diffuse>0.15 0.55 0.25 0.8</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Hazard Rocks -->
+    <model name="rock_01">
+      <static>true</static>
+      <pose>2.2 0.8 0.14 0.3 0.2 0.1</pose>
+      <link name="link">
+        <collision name="collision"><geometry><sphere><radius>0.24</radius></sphere></geometry></collision>
+        <visual name="visual">
+          <geometry><sphere><radius>0.24</radius></sphere></geometry>
+          <material><diffuse>0.22 0.22 0.24 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="rock_02">
+      <static>true</static>
+      <pose>3.6 -1.4 0.18 0.1 0.5 0.2</pose>
+      <link name="link">
+        <collision name="collision"><geometry><sphere><radius>0.32</radius></sphere></geometry></collision>
+        <visual name="visual">
+          <geometry><sphere><radius>0.32</radius></sphere></geometry>
+          <material><diffuse>0.24 0.24 0.26 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="rock_03">
+      <static>true</static>
+      <pose>4.2 1.1 0.10 0.2 0.1 0.4</pose>
+      <link name="link">
+        <collision name="collision"><geometry><sphere><radius>0.18</radius></sphere></geometry></collision>
+        <visual name="visual">
+          <geometry><sphere><radius>0.18</radius></sphere></geometry>
+          <material><diffuse>0.20 0.20 0.22 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+  </world>
+</sdf>
